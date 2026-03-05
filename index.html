@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viacepapi</title>
+</head>
+<body>
+        <h1>Buscar CEP</h1>
+
+        <input type="text" id="cepInput" placeholder="Digite o CEP">
+
+        
+        <button onclick="buscarCep()">Buscar</button>
+
+
+        <br>
+        <pre id="resultado"></pre>
+    <script>
+        //O async é usado quando na minha função existe resposta do servidor que pode demorar
+        async function buscarCep() {
+            const input =  document.getElementById("cepInput").value 
+            /*O await nessa variavel significa para esperar a resposta do servidor e armazenar
+             essa resposta na variavel 'resposta' */
+            const resposta = await fetch(`https://viacep.com.br/ws/${input}/json/`);
+            /*Aqui acontece a mesma coisa, existe uma necessidade em armazenar os dados recebidos
+            em outra variavel para passar ela para json para mostrar para o usuario*/
+            const dados = await resposta.json();
+
+            document.getElementById("resultado").textContent=
+            `Rua: ${dados.logradouro}
+             Complemento: ${dados.complemento}   
+             Bairo: ${dados.bairro}
+             Localidade: ${dados.localidade}
+             Estado: ${dados.estado}
+             Região: ${dados.regiao}
+             DDD:${dados.ddd}
+            `
+
+        }
+        
+    </script>
+</body>
+</html>
